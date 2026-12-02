@@ -87,13 +87,13 @@ export default function JobSlider() {
       </div>
 
       {/* Project UI Screenshot */}
-      <div className="w-full max-w-4xl flex justify-center bg-transparent py-1 sm:py-2 mb-2 sm:mb-5">
+      <div className="w-full max-w-4xl sm:px-16 flex justify-center bg-transparent py-1 sm:py-2 mb-2 sm:mb-5">
         <img
           src={projects[currentSlide].image}
           alt={projects[currentSlide].title}
           width={640}
           height={360}
-          className="rounded-2xl object-contain max-h-[120px] sm:max-h-[280px] drop-shadow-md select-none pointer-events-none"
+          className="w-full rounded-2xl object-cover max-h-[200px] sm:max-h-[340px] drop-shadow-md select-none pointer-events-none"
         />
       </div>
 
