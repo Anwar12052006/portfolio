@@ -1,0 +1,61 @@
+#projects {
+  background: radial-gradient(#18160930 1px, transparent 1.2px) center / 24px 24px, #eab308;
+  color: #12120f;
+  container-type: inline-size;
+}
+.showcase {
+  width: min(88%, 1180px);
+  margin: auto;
+  padding: 48px 0;
+  header, footer, nav, button, a { display: flex; align-items: center; }
+  header { gap: 10px; }
+  h2 { font: 700 clamp(52px, 8cqw, 100px)/1 Caveat, cursive; margin-right: auto; }
+  span, small, strong { font: 600 13px/1.5 var(--font-mono); }
+  header span { margin-right: 10px; }
+  button, a { justify-content: center; cursor: pointer; transition: background .2s, color .2s; }
+  header button, a { border: 1.5px solid; border-radius: 40px; height: 46px; }
+  header button { width: 46px; }
+  article {
+    display: grid;
+    grid-template-columns: 55% 1fr;
+    align-items: center;
+    gap: 4cqw;
+    margin: 5cqw 0;
+  }
+  img {
+    width: 100%;
+    aspect-ratio: 8/5;
+    border: 3px solid #12120f;
+    border-radius: 16px;
+    box-shadow: 6px 7px #12120f;
+  }
+  small { text-transform: uppercase; letter-spacing: .1em; }
+  h3 { font-size: clamp(42px, 5.3cqw, 74px); font-weight: 800; line-height: 1.12; letter-spacing: -.06em; margin: 8px 0 16px; }
+  p { font-size: clamp(16px, 1.55cqw, 19px); line-height: 1.55; max-width: 46ch; }
+  strong { display: block; margin: 16px 0 26px; }
+  footer { gap: 10px; }
+  a { padding: 0 18px; gap: 7px; font-weight: 700; font-size: 15px; border-color: #12120f; }
+  a svg { width: 18px; }
+  a:first-child, button:hover, a:hover, [aria-current=true] { background: #12120f; color: #facc15; border-color: #12120f; }
+  a:first-child:hover { background: white; color: black; }
+  nav { border-block: 1px solid; }
+  nav button { flex: 1; gap: 12px; padding: 18px 0; font-weight: 700; }
+  :focus-visible { outline: 3px solid white; outline-offset: 2px; }
+}
+@container (max-width: 810px) {
+  .showcase {
+    max-width: 560px;
+    padding: 24px 0;
+    article { grid-template-columns: 1fr; gap: 28px; margin: 28px 0; }
+    header button { width: 38px; height: 38px; }
+    header span { margin: 0; }
+    nav button { flex-direction: column; gap: 2px; font-size: 12px; padding: 10px 0; }
+    a { flex: 1; padding: 0; }
+    h3 { margin: 4px 0 10px; }
+    strong { margin: 12px 0 18px; }
+  }
+}
+@container (max-width: 370px) {
+  .showcase header span { display: none; }
+  .showcase nav button { font-size: 11px; }
+}
