@@ -6,12 +6,29 @@ import AboutView from './components/AboutView';
 import ContactView from './components/ContactView';
 import KineticGrid from './components/ui/kinetic-grid';
 import Preloader from './components/Preloader';
-import GlowCursor from './components/ui/GlowCursor';
+
 import { Menu } from 'lucide-react';
 import './App.css';
+import './portfolio.css';
+
+const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+const desktopQuery = window.matchMedia('(min-width: 900px) and (pointer: fine)')
+
 
 export default function App() {
-  const [isLoading, setIsLoading] = useState(true);
+  const [motion, setMotion] = useState(!motionQuery.matches)
+  const [desktop, setDesktop] = useState(desktopQuery.matches)
+  const [isLoading, setIsLoading] = useState(motion && desktop)
+  useEffect(() => {
+    const sync = () => {
+      setMotion(!motionQuery.matches)
+      setDesktop(desktopQuery.matches)
+      if (motionQuery.matches || !desktopQuery.matches) setIsLoading(false)
+    }
+    const queries = [motionQuery, desktopQuery]
+    queries.forEach(q => q.addEventListener('change', sync))
+    return () => queries.forEach(q => q.removeEventListener('change', sync))
+  }, [])
   const [activeTab, setActiveTab] = useState('homepage');
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isHeaderHidden, setIsHeaderHidden] = useState(false);
@@ -33,7 +50,7 @@ export default function App() {
     setActiveTab(sectionId);
     const element = document.getElementById(sectionId);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: motion ? 'smooth' : 'instant' });
     }
   };
 
@@ -126,27 +143,7 @@ export default function App() {
         <Preloader onComplete={() => setIsLoading(false)} />
       )}
 
-      {/* Interactive WebGL Glowing Cursor Beam Trail */}
-      <GlowCursor
-        fixed={true}
-        color="#FACC15"
-        secondaryColor="#EAB308"
-        trailLength={40}
-        trailWidth={8}
-        trailTaper={0.8}
-        followSpeed={0.16}
-        glowIntensity={1.9}
-        glowSpread={1.2}
-        hotspot={0.65}
-        brightness={1.25}
-        opacity={1}
-        pulseSpeed={1.1}
-        noiseStrength={0.035}
-        idleFade
-        idleTimeout={700}
-        fadeDuration={900}
-        blendMode="normal"
-      />
+      {desktop && motion && !isLoading && <PointerLight />}
 
       <div ref={layoutRef} className="portfolio-app-layout">
         {/* Mobile Top Header */}
@@ -177,7 +174,7 @@ export default function App() {
             setActiveTab={scrollToSection}
             isMobileOpen={isMobileOpen}
             setIsMobileOpen={setIsMobileOpen}
-            onReplayLoader={() => setIsLoading(true)}
+            onReplayLoader={() => motion && setIsLoading(true)}
           />
 
 
@@ -186,18 +183,18 @@ export default function App() {
             {/* Background kinetic grid: fades up cleanly before the section ends to prevent lines intersecting */}
             <div 
               className="absolute top-0 left-0 right-0 pointer-events-none z-0 overflow-hidden"
-              style={{ height: '100vh' }}
+              style={{ height: '100vh', opacity: 0.34 }}
             >
-              <KineticGrid
+              {desktop && motion && <KineticGrid
                 className="w-full h-full !min-h-0"
                 globalColor="transparent"
                 showBottomFade={false}
                 maskGradient="linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) calc(100% - 220px), rgba(0,0,0,0) calc(100% - 20px))"
-              />
+              />}
             </div>
 
             <section id="homepage" className="portfolio-section relative z-10 bg-transparent">
-              <HomeHero setActiveTab={scrollToSection} />
+              <HomeHero animate={desktop && motion} setActiveTab={scrollToSection} />
             </section>
             <section id="about" className="portfolio-section relative z-10 bg-transparent">
               <AboutView setActiveTab={scrollToSection} scrollContainerRef={layoutRef} />
@@ -210,9 +207,29 @@ export default function App() {
 
         {/* Fullscreen Last Page: Contact Section (Covers complete 100vw x 100vh screen) */}
         <section id="contact" className="portfolio-contact-fullscreen">
-          <ContactView setActiveTab={scrollToSection} />
+          <ContactView motion={motion} />
         </section>
       </div>
     </>
   );
+}
+
+function PointerLight() {
+  const light = useRef(null)
+  useEffect(() => {
+    const node = light.current
+    let timeout
+    function move(event) {
+      node.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`
+      node.style.opacity = '1'
+      clearTimeout(timeout)
+      timeout = setTimeout(() => { node.style.opacity = '0' }, 600)
+    }
+    window.addEventListener('pointermove', move)
+    return () => {
+      clearTimeout(timeout)
+      window.removeEventListener('pointermove', move)
+    }
+  }, [])
+  return <div ref={light} aria-hidden="true" className="pointer-light" />
 }

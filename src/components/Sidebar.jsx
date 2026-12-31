@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { X, ArrowUpRight } from 'lucide-react';
-import DitherVeil from './DitherVeil';
 import { TreeNav } from '@/components/ui/tree-nav';
 
 export default function Sidebar({ activeTab, setActiveTab, isMobileOpen, setIsMobileOpen, onReplayLoader }) {
@@ -58,31 +57,11 @@ export default function Sidebar({ activeTab, setActiveTab, isMobileOpen, setIsMo
           <div className="profile-card relative">
             <div 
               className="avatar-wrapper"
-              title="Interactive Dither Effect (Move cursor or click!)"
             >
-              <DitherVeil
-                src={photoSrc}
-                pattern="floyd"
-                pixelSize={1}
-                inkColor="#FAF8F5"
-                paperColor="#18181B"
-                revealRadius={180}
-                softness={0.6}
-                linger={1}
-                fit="contain"
-                rimColor="#a78bfa"
-                palette="duotone"
-                levels={2}
-                contrast={1.15}
-                brightness={0}
-                rim={0}
-                reverse={false}
-                wander={false}
-                clickBurst
-              />
+              <img src={photoSrc} alt="" className="w-full h-full object-cover" />
             </div>
 
-            <h1 className="profile-name">Anwar Raza</h1>
+            <p className="profile-name">Anwar Raza</p>
             <p className="profile-title">Full Stack Developer</p>
 
             {/* Status Pill: Open to work */}

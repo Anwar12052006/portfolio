@@ -1,6 +1,6 @@
 import { useState, useRef } from "react"
 import "./project-showcase.css"
-import { ArrowLeft, ArrowRight, ArrowUpRight, Code2 } from "lucide-react"
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react"
 
 const projects = [
   {
@@ -68,6 +68,7 @@ export default function JobSlider() {
     touchStartXRef.current = null
   }
 
+  const preview = useRef(null)
   const project = projects[currentSlide]
   const number = i => String(i + 1).padStart(2, "0")
 
@@ -80,15 +81,17 @@ export default function JobSlider() {
         <button onClick={handleNext} aria-label="Next project"><ArrowRight /></button>
       </header>
       <article onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} aria-live="polite">
-        <img key={project.image} src={project.image} alt={project.title + " website preview"} draggable={false} />
+        <button className="enlarge" aria-label="Enlarge project preview" onClick={() => preview.current.showModal()}>
+          <img key={project.image} src={project.image} alt={project.title + " website preview"} draggable={false} />
+        </button>
         <div>
           <small>{project.tag}</small>
           <h3>{project.title}</h3>
           <p>{project.intro}</p>
-          <strong>{project.stack}</strong>
+          <strong>{project.stack.split(' · ').map(tool => <span key={tool}>{tool}</span>)}</strong>
           <footer>
             <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">Live Demo <ArrowUpRight /></a>
-            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer"><Code2 /> GitHub</a>
+            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49v2.18c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> GitHub</a>
           </footer>
         </div>
       </article>
@@ -99,6 +102,10 @@ export default function JobSlider() {
           </button>
         ))}
       </nav>
+      <dialog ref={preview} aria-label={project.title} onClick={() => preview.current.close()}>
+        <img src={project.image} alt={project.title + " full preview"} />
+        <button aria-label="Close preview">×</button>
+      </dialog>
     </div>
   )
 }

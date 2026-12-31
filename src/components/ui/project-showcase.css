@@ -59,3 +59,17 @@
   .showcase header span { display: none; }
   .showcase nav button { font-size: 11px; }
 }
+.showcase .enlarge { cursor: zoom-in; border-radius: 16px; }
+.showcase .enlarge:hover { background: transparent; }
+.showcase .enlarge img { transition: transform .25s; animation: reveal-project .35s ease-out; }
+.showcase .enlarge:hover img { transform: translateY(-4px); }
+.showcase strong { display: flex; gap: 6px; flex-wrap: wrap; }
+.showcase strong span { border: 1px solid #15151055; padding: 3px 9px; border-radius: 8px; font-size: 12px; }
+.showcase dialog { margin: auto; background: transparent; width: min(94vw,144vh); }
+.showcase dialog::backdrop { background: #050506ed; }
+.showcase dialog button { position: absolute; top: 8px; right: 8px; background: black; color: white; width: 44px; height: 44px; border-radius: 50%; font-size: 26px; }
+@keyframes reveal-project { from { opacity: .5; transform: translateY(6px); } }
+@container (max-width: 500px) {
+  .showcase nav { display: grid; grid-template-columns: 1fr 1fr; }
+  .showcase nav button { flex-direction: row; font-size: 14px; gap: 8px; min-height: 46px; }
+}
